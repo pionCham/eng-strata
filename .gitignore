@@ -1,0 +1,16 @@
+# 未定稿的需求 Spec 草稿（本地保留，不污染共享分支）
+knowledge/specs/drafts/*
+!knowledge/specs/drafts/.gitkeep
+
+# System & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Python / Temp
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+.tmp/
