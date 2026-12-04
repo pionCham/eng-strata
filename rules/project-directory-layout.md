@@ -2,7 +2,7 @@
 name: project-directory-layout
 description: 规范工作区、业务模块与知识库的目录职责及文档唯一落点原则。新增顶层目录或产出设计/知识文档时必须遵守，避免多处双写与临时文件误提交。
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   severity: "mandatory"
   tags: ["项目结构", "目录", "文档", "Git", "知识库"]
 ---
@@ -16,7 +16,7 @@ metadata:
 ### 1. 多仓 / 子模块父项目约定（`multi-repo` 模式）
 
 - 日常需求开发**不改动父项目业务代码**，也不把正式设计文档直接堆放在父项目根下。
-- 若使用 Git Submodule，日常开发**不主动 `git add` 或提交父项目的 submodule 指针变更**；指针更新由发布流程统一处理。
+- 若使用 Git Submodule，日常开发**禁止改动父项目主干（`main` / `master`）的 submodule 指针**（由发布流程统一处理）；若团队采用 `develop` 集成测试分支，提测合入子模块 `develop` 后，**经用户明确确认**允许在父项目 `develop` 分支通过路径限定提交仅更新本次受影响业务子模块的 submodule commit ID（提交信息 `update`），严禁顺带提交其他无关模块。
 - 跨模块本地临时梳理材料放 `.docs/`（已忽略，不提交 git）。
 
 ### 2. 文档三级唯一落点
@@ -36,4 +36,4 @@ metadata:
 ### 边界澄清
 
 - 在既有目录内新增子目录或文件（如 `knowledge/specs/2026-01-20-xxx.md`、`.docs/tmp-check/`）不视为新增顶层目录。
-- 修复编译问题顺带调整构建配置，或按发布流程更新 submodule 引用，不违反本规则。
+- 修复编译问题顺带调整构建配置，经用户明确确认在父仓 `develop` 仅提交本次受影响子模块的提测指针，或按发布流程更新主干 submodule 引用，不违反本规则。
