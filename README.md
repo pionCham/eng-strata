@@ -48,7 +48,7 @@
 
 只需 **4 步**，3 分钟即可在你的项目中跑起整套知识库与 AI 研发闭环：
 
-### Step 1：接入仓库并按项目调整 `kb-config.yaml`
+### Step 1：拉取仓库并运行一键初始化向导（推荐，30 秒搞定）
 
 支持 **多子模块父仓** 与 **单仓 / Monorepo** 两种常见结构：
 
@@ -57,16 +57,20 @@
 your-workspace/          # 👈 IDE 打开此根目录       your-project/            # 👈 IDE 打开此根目录
 ├── backend/             # 后端服务模块               ├── src/
 ├── frontend/            # 前端模块                   ├── agent-kb/        # 👈 克隆或子目录放在此处
-├── agent-kb/            # 👈 克隆本仓库到此处         ├── AGENTS.md        # Step 2 自动生成
-├── AGENTS.md            # Step 2 自动生成            └── .agents/         # Step 2 自动生成
-└── .agents/             # Step 2 自动生成
+├── agent-kb/            # 👈 克隆本仓库到此处         ├── AGENTS.md        # 初始化向导自动生成
+├── AGENTS.md            # 初始化向导自动生成          └── .agents/         # 初始化向导自动生成
+└── .agents/             # 初始化向导自动生成
 ```
 
-1. 将本仓库克隆（或作为 Git Submodule 挂载）到你的工作区根目录（例如目录名 `agent-kb`）；
-2. 编辑 [kb-config.yaml](kb-config.yaml)，修改项目名、目录前缀、主干分支名（`main` / `master`）和特性分支命名规范；
-3. 如暂不希望污染业务仓库的 `git status`，可将 `agent-kb/`、`AGENTS.md`、`.agents/` 等追加到业务仓库本地 `.git/info/exclude`。
+克隆本仓库到工作区根目录后，直接运行**零依赖交互式初始化向导**（一次问答自动完成 `kb-config.yaml` 生成、可选清理示例域、可选追加 `.git/info/exclude`、多 IDE 同步与知识库质检；追加 `--dry-run` 可先预览）：
 
-### Step 2：一键同步 Skills、分级 Rules 与默认开发范围（`--scope`）
+```bash
+python3 agent-kb/scripts/init.py
+```
+
+> 若更习惯手工配置或需要单独切换 AI 工具与默认开发范围，可直接编辑 [kb-config.yaml](kb-config.yaml) 并使用下方 Step 2 命令。
+
+### Step 2：手工同步或随时切换 AI 工具与默认开发范围（`--scope`）
 
 在你的工作区根目录下执行（脚本默认读取 `kb-config.yaml`，按相对路径生成技能软链/配置，并将 `rules/*.md` 13 条规则按 `inline / one-line / off` 分级编译，连同本机默认开发范围写入 `AGENTS.md` / `CLAUDE.md`）：
 
@@ -225,6 +229,7 @@ agent-kb-kit/                            # 可独立平级挂载、作为 Submod
 ├── LICENSE                              # MIT License
 ├── .gitignore                           # 忽略未定稿 Spec 草稿（knowledge/specs/drafts/*）及临时文件
 ├── scripts/                             # 🛠️ 零依赖工程脚本
+│   ├── init.py                          # 交互式一键初始化向导（生成配置 / 可选清示例 / 配忽略 / 同步 IDE / 质检）
 │   ├── prepare_branch.py                # 写入前延迟建分支脚本（探测活跃业务分支，经用户确认后安全切分支）
 │   ├── sync_ide.py                      # 多 IDE 一键适配脚本（Antigravity / Codex / dsh / CodeBuddy / Qoder / Claude / Cursor）
 │   └── validate_knowledge.py            # 知识库质量自动校验脚本（Frontmatter / 状态 / 索引完整性 / 废弃残留 / 断链）

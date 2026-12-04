@@ -86,6 +86,7 @@ L3 复杂/跨模块/改表需求      ──▶ knowledge/INDEX.md 检索 → �
 | ADR 决策模板 | `templates/adr.md` | 业务/架构判例档案模具（含备选权衡、关键约束与 `superseded` 规范） |
 | 模块基线模板 | `templates/baseline.md` | 业务域唯一静态事实源模具（含 Frontmatter 与 200 行瘦身约束） |
 | 领域 Skill 模板 | `templates/domain-skill.md` | 孵化纯操作型领域 Skill 的标准骨架（与 Baseline 零重复） |
+| 交互式初始化向导 | `scripts/init.py` | 零依赖一键初始化 `kb-config.yaml`、可选清理演示域/Java 技能、配 `.git/info/exclude`、同步 IDE 并校验 |
 | 延迟建分支脚本 | `scripts/prepare_branch.py` | 写入前探测活跃业务分支名，经用户确认或调整后安全切分支（防游离态/主干直写） |
 | 多 IDE 适配脚本 | `scripts/sync_ide.py` | 一键同步 Skills 配置/软链并将 `rules/` 分级编译写入 `AGENTS.md` / `CLAUDE.md` |
 | 知识库质检脚本 | `scripts/validate_knowledge.py` | 零依赖校验 Frontmatter、状态、`scope` 一致性、`knowledge/INDEX.md` 完整性、废弃残留与断链 |
