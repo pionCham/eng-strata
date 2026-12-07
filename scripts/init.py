@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Agent KB Kit 交互式初始化向导（零第三方依赖）
+EngStrata 交互式初始化向导（零第三方依赖）
 
 将“克隆后的多步手工接入”压缩为一条命令（支持交互问答或 --non-interactive 参数驱动）：
-  1. 生成/更新项目级配置 kb-config.yaml（项目名 / 仓库形态 / 路径前缀 / 分支规范 / 主技术栈）
+  1. 生成/更新项目级配置 strata.yaml（项目名 / 仓库形态 / 路径前缀 / 分支规范 / 主技术栈）
   2. 可选清理内置的 order-fulfillment 演示域并重置干净的 knowledge/INDEX.md 与 glossary.md
   3. 可选移除 Java/MyBatis 专属技能（适用于非 Java 技术栈团队）
   4. 可选向目标业务仓 .git/info/exclude 幂等追加本机忽略项，避免污染业务仓 git status
@@ -12,13 +12,13 @@ Agent KB Kit 交互式初始化向导（零第三方依赖）
 
 用法示例:
   # 交互式引导（推荐）
-  python3 agent-kb/scripts/init.py
+  python3 eng-strata/scripts/init.py
 
   # 预览变更而不写入磁盘
-  python3 agent-kb/scripts/init.py --dry-run
+  python3 eng-strata/scripts/init.py --dry-run
 
   # 非交互一键初始化（适合自动化或脚本调用）
-  python3 agent-kb/scripts/init.py --non-interactive \
+  python3 eng-strata/scripts/init.py --non-interactive \
     --project-name mall-platform --repo-mode multi-repo --main-branch master \
     --branch-pattern "feat/<id>" --clean-demo --ide antigravity --scope backend --exclude
 """
@@ -111,8 +111,8 @@ CLEAN_GLOSSARY = """# 项目领域术语表（Glossary）
 
 ## 1. 工程协作与知识库通用概念
 
-- **任务分级（L1 / L2 / L3）**：`L1` 为单文件 BugFix、排障定位或文案微调（直接修改并真实验证）；`L2` 为 1–3 模块常规功能迭代（走精简版 `kb-grill-spec` ≤ 60 行 → `kb-implement` → `kb-retro`）；`L3` 为跨多模块、复杂库表变更或外部系统联动需求（完整执行 `kb-grill-spec` → `kb-implement` → `kb-retro` 闭环）。
-- **开发范围（`scope`）**：支持 `backend` / `frontend` / `fullstack` 三档，通过 `sync_ide.py --scope` 配置为本机默认值，并与 Spec `submodules` 取交集形成 `kb-implement` 的写入白名单，防止多人/前后端并行协作越界改码。
+- **任务分级（L1 / L2 / L3）**：`L1` 为单文件 BugFix、排障定位或文案微调（直接修改并真实验证）；`L2` 为 1–3 模块常规功能迭代（走精简版 `strata-grill-spec` ≤ 60 行 → `strata-implement` → `strata-retro`）；`L3` 为跨多模块、复杂库表变更或外部系统联动需求（完整执行 `strata-grill-spec` → `strata-implement` → `strata-retro` 闭环）。
+- **开发范围（`scope`）**：支持 `backend` / `frontend` / `fullstack` 三档，通过 `sync_ide.py --scope` 配置为本机默认值，并与 Spec `submodules` 取交集形成 `strata-implement` 的写入白名单，防止多人/前后端并行协作越界改码。
 - **Baseline（模块现状基线）**：`knowledge/baseline/` 下按业务域维护的唯一静态事实源，描述当前职责边界、核心能力全貌、关键不变量与外部依赖，供新人 3 分钟上手和 AI 检索背景。
 - **ADR（Architecture Decision Record）**：`knowledge/adr/` 下按 `YYYY-MM-DD-<topic>.md` 命名的架构/业务判例档案，记录“背景 + 备选方案权衡 + 关键约束”；被新决策推翻时标 `status: superseded` 与 `superseded_by`。
 - **Spec（需求施工蓝图）**：`knowledge/specs/` 下单次 L2/L3 需求的动态变更单；未定稿放 `drafts/`（`status: draft`，不入库），确认定稿直接以 `status: approved` 移入 `specs/`，上线后不再二次归档。
@@ -188,7 +188,7 @@ def prompt_yes_no(question: str, default: bool) -> bool:
         print("  ⚠️  请输入 y 或 n")
 
 
-def render_kb_config(
+def render_strata_config(
     project_name: str,
     repo_mode: str,
     primary_stack: str,
@@ -205,7 +205,7 @@ def render_kb_config(
     fe_yaml = "\n".join(f'    - "{p}"' for p in frontend_prefixes)
     prot_yaml = "\n".join(f'    - "{p}"' for p in protected)
     return (
-        "# Agent KB Kit — 项目级声明配置\n"
+        "# EngStrata — 项目级声明配置\n"
         "# 由 scripts/init.py 生成；后续可直接编辑本文件并重跑 scripts/sync_ide.py。\n\n"
         "project:\n"
         f'  name: "{project_name}"\n'
@@ -222,7 +222,7 @@ def render_kb_config(
         "  protected_branches:\n"
         f"{prot_yaml}\n\n"
         "rules:\n"
-        '  block_marker_prefix: "AGENT_KB"\n'
+        '  block_marker_prefix: "ENG_STRATA"\n'
         "  inline_max_bytes: 2000\n"
     )
 
@@ -330,7 +330,7 @@ def append_git_exclude(root: Path, target_dir: Path, ide: str, dry_run: bool) ->
 
     exclude_path.parent.mkdir(parents=True, exist_ok=True)
     prefix = "" if (not existing_text or existing_text.endswith("\n")) else "\n"
-    block = f"{prefix}\n# Local Agent KB Kit & IDE files (added by init.py)\n" + "\n".join(to_add) + "\n"
+    block = f"{prefix}\n# Local EngStrata & IDE files (added by init.py)\n" + "\n".join(to_add) + "\n"
     with exclude_path.open("a", encoding="utf-8") as fh:
         fh.write(block)
     print(f"  ✅ 已向 {exclude_path} 追加 {len(to_add)} 条本机忽略规则")
@@ -346,7 +346,7 @@ def main() -> None:
     root = repo_root()
     default_mode = detect_default_repo_mode(root)
 
-    parser = argparse.ArgumentParser(description="Agent KB Kit 交互式初始化向导（零第三方依赖）")
+    parser = argparse.ArgumentParser(description="EngStrata 交互式初始化向导（零第三方依赖）")
     parser.add_argument("--non-interactive", action="store_true", help="跳过交互问答，直接使用命令行参数与默认值")
     parser.add_argument("--project-name", default=None, help="项目名称")
     parser.add_argument("--repo-mode", choices=list(VALID_REPO_MODES), default=None, help="仓库形态")
@@ -367,7 +367,7 @@ def main() -> None:
     interactive = (not args.non_interactive) and sys.stdin.isatty()
 
     print("=" * 60)
-    print("🚀 Agent KB Kit 交互式初始化向导")
+    print("🚀 EngStrata 交互式初始化向导")
     print("=" * 60)
 
     repo_mode = args.repo_mode
@@ -433,9 +433,9 @@ def main() -> None:
         else:
             do_exclude = False
 
-    # Step 1: 写 kb-config.yaml
-    print("\n📝 步骤 1/4：生成 kb-config.yaml")
-    cfg_content = render_kb_config(
+    # Step 1: 写 strata.yaml
+    print("\n📝 步骤 1/4：生成 strata.yaml")
+    cfg_content = render_strata_config(
         project_name=project_name,
         repo_mode=repo_mode,
         primary_stack=primary_stack,
@@ -444,7 +444,7 @@ def main() -> None:
         main_branch=main_branch,
         branch_pattern=branch_pattern,
     )
-    cfg_path = root / "kb-config.yaml"
+    cfg_path = root / "strata.yaml"
     if args.dry_run:
         print(f"  [DRY-RUN] 将写入 {cfg_path}:\n" + "\n".join(f"    {line}" for line in cfg_content.splitlines()))
     else:
@@ -499,10 +499,10 @@ def main() -> None:
     if args.dry_run:
         print("👀 [DRY-RUN] 预览完成，未对文件系统做任何修改。")
     else:
-        print("🎉 Agent KB Kit 初始化完成！")
+        print("🎉 EngStrata 初始化完成！")
         print(f"   工作区目录 : {target_dir}")
         print(f"   默认范围   : scope={scope}（随时可用 sync_ide.py --scope 切换）")
-        print("   下一步     : 用 AI IDE 打开工作区根目录，新开对话输入 /kb-grill-spec 即可开始体验。")
+        print("   下一步     : 用 AI IDE 打开工作区根目录，新开对话输入 /strata-grill-spec 即可开始体验。")
     print("=" * 60)
 
 

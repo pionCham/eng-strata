@@ -1,6 +1,6 @@
 # 开源贡献指南（Contributing）
 
-欢迎向 **Agent KB Kit** 提交 PR 或 Issue，共同完善通用规则、工程技能、多 IDE 适配脚本与文档。
+欢迎向 **EngStrata** 提交 PR 或 Issue，共同完善通用规则、工程技能、多 IDE 适配脚本与文档。
 
 > 如果你是在自己的业务项目中落地定制、接入业务域或维护日常知识库，请阅读 [落地与定制指南 (GUIDE.md)](GUIDE.md)。
 >

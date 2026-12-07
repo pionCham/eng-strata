@@ -1,5 +1,5 @@
 ---
-name: kb-implement
+name: strata-implement
 description: 实现已确认的 Spec 蓝图并完成多视角分级审校与真实验证。按垂直切片拆分任务、联动分支与工程生成技能推进开发，强制执行真实编译测试验证并在收尾自动触发知识复盘。适用于 L2/L3 需求（常规功能迭代及跨模块/库表复杂需求）的实施阶段。
 metadata:
   version: "1.5.0"
@@ -18,7 +18,7 @@ metadata:
 
 ## 核心原则
 
-1. **无确认 Spec 不动工**：未检测到 `status: approved`（已确认）状态的 Spec（或用户未提供等效已确认方案）时，拒绝直接修改业务代码，先引导走 `kb-grill-spec`。
+1. **无确认 Spec 不动工**：未检测到 `status: approved`（已确认）状态的 Spec（或用户未提供等效已确认方案）时，拒绝直接修改业务代码，先引导走 `strata-grill-spec`。
 2. **务实工程节奏**：直接在当前检出的对应模块特性分支上开发，**不强制创建 `git worktree`**，也不强求教条式先写失败测试（允许核心实现与定向测试灵活排序，但交付前必须补齐关键路径测试）。
 3. **严守真实验证门禁**：严格遵守 `verification-before-completion`，必须核对测试输出存在真实用例统计且严禁出现 `Tests are skipped.`，不得将仅完成编译或跳过测试的构建成功当作通过。
 4. **最小范围改动**：严格遵守 `minimal-edit`、`no-placeholder-code` 与 `project-directory-layout`，不擅自重构无关代码，不擅自加表或加字段。
@@ -37,7 +37,7 @@ metadata:
 1. 读取目标 Spec，核对 Frontmatter 为 `status: approved`（已确认定稿）、`scope`（`backend` / `frontend` / `fullstack`）与 `submodules` 全集清晰。
 2. **计算本次写入白名单（支持多人分模块/前后端并行认领）**：
    - **Spec `submodules`** 为该需求允许改动的模块全集；
-   - **本次实际写入白名单** = `用户本次指定模块（如有） ∩ 本机默认 scope（除非本次对话覆盖） ∩ Spec submodules`。例如多人或前后端共用同一份 `fullstack` Spec 时，后端同学可指定“仅完成 `backend/order-service`”，前端同学（本机 `scope: frontend`）直接执行 `/kb-implement` 即可自动认领前端目录，彼此互不越界；
+   - **本次实际写入白名单** = `用户本次指定模块（如有） ∩ 本机默认 scope（除非本次对话覆盖） ∩ Spec submodules`。例如多人或前后端共用同一份 `fullstack` Spec 时，后端同学可指定“仅完成 `backend/order-service`”，前端同学（本机 `scope: frontend`）直接执行 `/strata-implement` 即可自动认领前端目录，彼此互不越界；
    - 严禁修改本次写入白名单以外的任何模块代码；如实施中发现需超出 Spec `submodules` 全集，须先暂停并请用户确认更新 Spec。
 3. 遵循 `git-branch-management` 与 `no-direct-master-commit`，动工前（含提测后二轮修复）先用 `git status -sb` 核对写入白名单内仓库/模块分支；若处于 `main`、`master`、`develop` 或 `detached HEAD`，须先提示并切回特性分支再改代码。
 4. 仅按本次写入白名单加载配套领域/前端 Skill 与生效 ADR（仅当前端路径在本次写入白名单内时才加载前端规范 Skill）。
@@ -63,7 +63,7 @@ metadata:
 
 ### 步骤 5：收尾自动衔接复盘（必做）
 
-- 在向用户提交最终交付汇报前，**自动读取并执行 `kb-retro` 的单需求轻量对账**：对照对话中的人工纠偏、隐性工程陷阱、长期契约变更与术语歧义，严格用 `kb-retro` 的 **3 问准入漏斗**（反事实防回归 + 跨需求复利 + 真实弃选代价）筛选——不得以“已写入 `knowledge/specs/`”为由跳过核查（`specs/` 不参与 `INDEX.md` 长期检索），也不将一次性排期/命名纠偏塞入知识库；过关则按“就地合并优先”附上 1–3 条最小 Diff 提案供用户确认，未过关则静默跳过。
+- 在向用户提交最终交付汇报前，**自动读取并执行 `strata-retro` 的单需求轻量对账**：对照对话中的人工纠偏、隐性工程陷阱、长期契约变更与术语歧义，严格用 `strata-retro` 的 **3 问准入漏斗**（反事实防回归 + 跨需求复利 + 真实弃选代价）筛选——不得以“已写入 `knowledge/specs/`”为由跳过核查（`specs/` 不参与 `INDEX.md` 长期检索），也不将一次性排期/命名纠偏塞入知识库；过关则按“就地合并优先”附上 1–3 条最小 Diff 提案供用户确认，未过关则静默跳过。
 
 ### 步骤 6：可选交付与提测推送（按用户选择递进执行）
 
@@ -77,6 +77,6 @@ metadata:
 
 ## 关联技能
 
-- `kb-grill-spec` — 上游设计与 Spec 生成技能
+- `strata-grill-spec` — 上游设计与 Spec 生成技能
 - `git-branch-management` / `java-mybatis-crud-generator` — 实施阶段按需联动的通用工程技能（可按项目技术栈扩展）
-- `kb-retro` — 收尾自动衔接的知识复盘技能
+- `strata-retro` — 收尾自动衔接的知识复盘技能

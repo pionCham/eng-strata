@@ -4,8 +4,8 @@
 
 ## 1. 工程协作与知识库通用概念
 
-- **任务分级（L1 / L2 / L3）**：`L1` 为单文件 BugFix、排障定位或文案微调（直接修改并真实验证）；`L2` 为 1–3 模块常规功能迭代（走精简版 `kb-grill-spec` ≤ 60 行 → `kb-implement` → `kb-retro`）；`L3` 为跨多模块、复杂库表变更或外部系统联动需求（完整执行 `kb-grill-spec` → `kb-implement` → `kb-retro` 闭环）。
-- **开发范围（`scope`）**：支持 `backend` / `frontend` / `fullstack` 三档，通过 `sync_ide.py --scope` 配置为本机默认值，并与 Spec `submodules` 取交集形成 `kb-implement` 的写入白名单，防止多人/前后端并行协作越界改码。
+- **任务分级（L1 / L2 / L3）**：`L1` 为单文件 BugFix、排障定位或文案微调（直接修改并真实验证）；`L2` 为 1–3 模块常规功能迭代（走精简版 `strata-grill-spec` ≤ 60 行 → `strata-implement` → `strata-retro`）；`L3` 为跨多模块、复杂库表变更或外部系统联动需求（完整执行 `strata-grill-spec` → `strata-implement` → `strata-retro` 闭环）。
+- **开发范围（`scope`）**：支持 `backend` / `frontend` / `fullstack` 三档，通过 `sync_ide.py --scope` 配置为本机默认值，并与 Spec `submodules` 取交集形成 `strata-implement` 的写入白名单，防止多人/前后端并行协作越界改码。
 - **Baseline（模块现状基线）**：`knowledge/baseline/` 下按业务域维护的唯一静态事实源，描述当前职责边界、核心能力全貌、关键不变量与外部依赖，供新人 3 分钟上手和 AI 检索背景。
 - **ADR（Architecture Decision Record）**：`knowledge/adr/` 下按 `YYYY-MM-DD-<topic>.md` 命名的架构/业务判例档案，记录“背景 + 备选方案权衡 + 关键约束”；被新决策推翻时标 `status: superseded` 与 `superseded_by`。
 - **Spec（需求施工蓝图）**：`knowledge/specs/` 下单次 L2/L3 需求的动态变更单；未定稿放 `drafts/`（`status: draft`，不入库），确认定稿直接以 `status: approved` 移入 `specs/`，上线后不再二次归档。

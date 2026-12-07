@@ -3,7 +3,7 @@
 多 IDE / Agent 工具一键接入脚本（零第三方依赖）
 
 将知识库底座内按 4 类子目录（workflow / engineering / frontend / domains）
-管理的 Skills 与 rules/ 原子规则，按 kb-config.yaml 配置同步适配到各主流 AI 编程工具：
+管理的 Skills 与 rules/ 原子规则，按 strata.yaml 配置同步适配到各主流 AI 编程工具：
   - antigravity : 生成/更新 .agents/skills.json + 同步 .agents/skills/ 相对软链（同时兼容 Codex 与 `/` 补全），
                   并将 rules/*.md 分级汇总写入 AGENTS.md（--global 时写 ~/.gemini/config/skills.json 与 ~/.gemini/GEMINI.md）
   - codebuddy   : 生成/更新 <target>/.codebuddy/settings.json 的 rulesDirs / skillsDirs + 汇总规则至 AGENTS.md
@@ -15,8 +15,8 @@
 
 用法示例:
   # 多仓/父仓模式（默认目标为本仓库上级目录 ..）
-  python3 agent-kb/scripts/sync_ide.py --ide antigravity --scope backend
-  python3 agent-kb/scripts/sync_ide.py --ide dsh --scope backend
+  python3 eng-strata/scripts/sync_ide.py --ide antigravity --scope backend
+  python3 eng-strata/scripts/sync_ide.py --ide dsh --scope backend
 
   # 单仓模式（将 --target 指向当前业务仓库根目录）
   python3 scripts/sync_ide.py --ide antigravity --target . --scope fullstack
@@ -48,7 +48,7 @@ FLAT_SYMLINK_DIRS = {
 
 DEFAULT_CONFIG: Dict[str, Any] = {
     "project": {
-        "name": "Agent KB Starter",
+        "name": "EngStrata Starter",
         "repo_mode": "multi-repo",
         "primary_stack": "java",
     },
@@ -62,7 +62,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
         "protected_branches": ["main", "master", "develop"],
     },
     "rules": {
-        "block_marker_prefix": "AGENT_KB",
+        "block_marker_prefix": "ENG_STRATA",
         "inline_max_bytes": 2000,
     },
 }
@@ -180,9 +180,9 @@ def _parse_simple_yaml(text: str) -> Dict[str, Any]:
     return result
 
 
-def load_kb_config(root: Path) -> Dict[str, Any]:
+def load_strata_config(root: Path) -> Dict[str, Any]:
     cfg = json.loads(json.dumps(DEFAULT_CONFIG))
-    cfg_file = root / "kb-config.yaml"
+    cfg_file = root / "strata.yaml"
     if not cfg_file.is_file():
         return cfg
     parsed = _parse_simple_yaml(cfg_file.read_text(encoding="utf-8"))
@@ -351,11 +351,11 @@ def _compact_rule_entry(rule_file: Path, rule_ref_path: str, inline_max_bytes: i
 
 
 def _marker_tokens(cfg: Dict[str, Any]) -> Tuple[str, str, re.Pattern]:
-    prefix = str(cfg["rules"].get("block_marker_prefix") or "AGENT_KB").strip()
+    prefix = str(cfg["rules"].get("block_marker_prefix") or "ENG_STRATA").strip()
     start = f"<!-- {prefix}_RULES_START -->"
     end = f"<!-- {prefix}_RULES_END -->"
     scope_re = re.compile(
-        rf"<!--\s*(?:{re.escape(prefix)}|SKILLS_MANAGER)_SCOPE:\s*(backend|frontend|fullstack)\s*-->"
+        rf"<!--\s*(?:{re.escape(prefix)}|AGENT_KB|SKILLS_MANAGER)_SCOPE:\s*(backend|frontend|fullstack)\s*-->"
     )
     return start, end, scope_re
 
@@ -398,7 +398,7 @@ def resolve_scope(explicit_scope: Optional[str], dest_md: Path, scope_re: re.Pat
 
 
 def render_scope_section(scope: str, cfg: Dict[str, Any], script_ref: str) -> str:
-    prefix = str(cfg["rules"].get("block_marker_prefix") or "AGENT_KB").strip()
+    prefix = str(cfg["rules"].get("block_marker_prefix") or "ENG_STRATA").strip()
     be = " / ".join(f"`{p}`" for p in cfg["paths"].get("backend_prefixes", ["backend/"]))
     fe = " / ".join(f"`{p}`" for p in cfg["paths"].get("frontend_prefixes", ["front"]))
     switch_hint = f"如需切换本机默认开发范围，运行：`python3 {script_ref} --scope <backend|frontend|fullstack>`"
@@ -409,7 +409,7 @@ def render_scope_section(scope: str, cfg: Dict[str, Any], script_ref: str) -> st
                 f"<!-- {prefix}_SCOPE: backend -->",
                 "### [默认开发范围] 仅后端（`scope: backend`）",
                 f"  - 本机默认开发范围为 **仅修改后端模块（{be}）**，严禁修改前端代码（{fe}）；如某次对话用户明确要求“改前端”或“前后端一起改”，以该次对话指令为准临时覆盖。",
-                "  - 走 `kb-grill-spec` / `kb-implement` 时，Spec Frontmatter 默认填 `scope: backend` 且 `submodules` 仅列受影响后端模块，`Non-Goals` 自动声明“不包含前端改造”，同时仍须写清对外 API 契约供前端联调（可只读核对前端调用，禁止写入），跳过前端规范 Skill 与 UI 交互稿门禁。",
+                "  - 走 `strata-grill-spec` / `strata-implement` 时，Spec Frontmatter 默认填 `scope: backend` 且 `submodules` 仅列受影响后端模块，`Non-Goals` 自动声明“不包含前端改造”，同时仍须写清对外 API 契约供前端联调（可只读核对前端调用，禁止写入），跳过前端规范 Skill 与 UI 交互稿门禁。",
                 f"  - {switch_hint}",
             ]
         )
@@ -419,7 +419,7 @@ def render_scope_section(scope: str, cfg: Dict[str, Any], script_ref: str) -> st
                 f"<!-- {prefix}_SCOPE: frontend -->",
                 "### [默认开发范围] 仅前端（`scope: frontend`）",
                 f"  - 本机默认开发范围为 **仅修改前端模块（{fe}）**，严禁修改后端代码（{be}）；如某次对话用户明确要求“改后端”或“前后端一起改”，以该次对话指令为准临时覆盖。",
-                "  - 走 `kb-grill-spec` / `kb-implement` 时，Spec Frontmatter 默认填 `scope: frontend` 且 `submodules` 仅列受影响前端模块，`Non-Goals` 自动声明“不包含后端改造”，按需加载前端规范 Skill 并遵守复杂交互先出交互稿门禁。",
+                "  - 走 `strata-grill-spec` / `strata-implement` 时，Spec Frontmatter 默认填 `scope: frontend` 且 `submodules` 仅列受影响前端模块，`Non-Goals` 自动声明“不包含后端改造”，按需加载前端规范 Skill 并遵守复杂交互先出交互稿门禁。",
                 f"  - {switch_hint}",
             ]
         )
@@ -428,7 +428,7 @@ def render_scope_section(scope: str, cfg: Dict[str, Any], script_ref: str) -> st
             f"<!-- {prefix}_SCOPE: fullstack -->",
             "### [默认开发范围] 前后端全栈（`scope: fullstack`）",
             f"  - 本机默认开发范围为 **前后端均可修改（后端 {be} 与前端 {fe}）**；单次需求的修改边界以 Spec Frontmatter 中的 `scope` 与 `submodules` 写入白名单为准。",
-            "  - 走 `kb-implement` 实施全栈需求时，按「后端模型与接口 → 前后端契约核对 → 前端页面与权限」顺序切片落地；单次任务若只改单端，在对话或 Spec 中声明 `scope: backend` / `scope: frontend` 即可收紧边界。",
+            "  - 走 `strata-implement` 实施全栈需求时，按「后端模型与接口 → 前后端契约核对 → 前端页面与权限」顺序切片落地；单次任务若只改单端，在对话或 Spec 中声明 `scope: backend` / `scope: frontend` 即可收紧边界。",
             f"  - {switch_hint}",
         ]
     )
@@ -876,7 +876,7 @@ def resolve_default_target(root: Path, cfg: Dict[str, Any]) -> Path:
 
 def main() -> None:
     root = repo_root()
-    cfg = load_kb_config(root)
+    cfg = load_strata_config(root)
 
     parser = argparse.ArgumentParser(
         description="将知识库分类技能与分级全局规则适配到主流 AI IDE，并支持配置默认开发范围"

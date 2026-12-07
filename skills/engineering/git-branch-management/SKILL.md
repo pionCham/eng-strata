@@ -18,7 +18,7 @@ metadata:
 
 ## 核心原则
 
-1. **按需建分支，严格隔离父仓指针**：分支命名遵循项目 `kb-config.yaml`（如 `feat/<id-or-topic>`）；多子模块项目仅在本次实际有代码变更的子模块基于主干（`origin/main` 或 `origin/master`）创建同名分支，遵循 `project-directory-layout`，日常开发**禁止改动父仓主干（`main` / `master`）的 submodule 指针**，仅在提测合入 `develop` 且经用户明确确认时，允许在父仓 `develop` 分支**仅提交本次受影响子模块的 submodule commit ID**（提交信息 `update`），严禁顺带提交无关子模块。
+1. **按需建分支，严格隔离父仓指针**：分支命名遵循项目 `strata.yaml`（如 `feat/<id-or-topic>`）；多子模块项目仅在本次实际有代码变更的子模块基于主干（`origin/main` 或 `origin/master`）创建同名分支，遵循 `project-directory-layout`，日常开发**禁止改动父仓主干（`main` / `master`）的 submodule 指针**，仅在提测合入 `develop` 且经用户明确确认时，允许在父仓 `develop` 分支**仅提交本次受影响子模块的 submodule commit ID**（提交信息 `update`），严禁顺带提交无关子模块。
 2. **严禁本地直推主干**：严格遵守 `no-direct-master-commit`，严禁在 `main` / `master` 直接修改或本地合并后直推；合入主干一律通过代码平台 PR/MR 完成。
 3. **特性分支单向合流**：合入 `develop` 提测后立即切回特性分支继续跟进反馈，防止后续提交误落 `develop`。
 4. **知识库延迟切分支**：知识库仓开工前无需提前建空分支；待设计定稿或收尾复盘确认需落盘知识库改动时，通过 `python3 scripts/prepare_branch.py` 探测并切出同名特性分支。

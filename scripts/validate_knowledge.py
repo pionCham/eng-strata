@@ -8,7 +8,7 @@
   3. superseded 状态 ADR 必须声明有效 superseded_by 指向
   4. 必备章节检查与篇幅超限告警（防止把源码明细抄进基线）
   5. knowledge/INDEX.md 生效登记完整性与废弃反向残留检查
-  6. Spec 中 scope 与 submodules 一致性检查（自动读取 kb-config.yaml 路径前缀）
+  6. Spec 中 scope 与 submodules 一致性检查（自动读取 strata.yaml 路径前缀）
   7. knowledge/ 内所有 Markdown 相对路径链接零断链检查
 """
 
@@ -113,7 +113,7 @@ def parse_yaml_frontmatter(yaml_text: str) -> Dict[str, Any]:
 
 
 def load_path_prefixes(knowledge_root: Path) -> Tuple[List[str], List[str]]:
-    cfg_file = knowledge_root.parent / "kb-config.yaml"
+    cfg_file = knowledge_root.parent / "strata.yaml"
     if not cfg_file.is_file():
         return DEFAULT_BACKEND_PREFIXES, DEFAULT_FRONTEND_PREFIXES
     text = cfg_file.read_text(encoding="utf-8")

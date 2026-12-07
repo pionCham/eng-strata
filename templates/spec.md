@@ -3,7 +3,7 @@ type: spec                                # 固定值: spec（必填）
 level: L3                                 # 必填: L2（1-3子模块常规迭代，精简裁剪）| L3（跨模块/复杂库表/外部系统，完整模式）
 scope: backend                            # 必填: backend（仅改后端）| frontend（仅改前端）| fullstack（前后端全栈）；默认继承本机 sync_ide.py 所配 scope
 domain: <domain-key>                      # 必填: 归属业务域（与 knowledge/INDEX.md 一致，如 order-fulfillment / billing / user）
-submodules:                               # 必填: 受影响的业务模块列表（作为 kb-implement 代码修改白名单）
+submodules:                               # 必填: 受影响的业务模块列表（作为 strata-implement 代码修改白名单）
   - backend/order-service
 status: draft                             # 必填: draft（草稿）| approved（已确认定稿）| deprecated（已作废）
 date: YYYY-MM-DD                          # 必填: 创建日期
@@ -24,7 +24,7 @@ tags: []                                  # 选填: 检索关键词
 4. 极简流转与多人分模块协作（取消上线后归档状态流转）：
    - 讨论打磨期：`status: draft` 放 `knowledge/specs/drafts/YYYY-MM-DD-<kebab-topic>.md`（已被 `.gitignore` 忽略）；
    - 确认定稿：`status: approved` 直接移入 `knowledge/specs/YYYY-MM-DD-<kebab-topic>.md` 入库（后续上线不再二次改状态或手工登记索引；仅在方案取消/推翻时标 `deprecated`）；
-   - 多人/前后端协作：主责人定稿 Spec 推送后，协作者拉取最新知识库，用 `/kb-implement` 指定认领自己负责的模块（或由本机 `--scope` 自动取交集），复用同一份 Spec 并行实施。
+   - 多人/前后端协作：主责人定稿 Spec 推送后，协作者拉取最新知识库，用 `/strata-implement` 指定认领自己负责的模块（或由本机 `--scope` 自动取交集），复用同一份 Spec 并行实施。
 -->
 
 # <需求标题>
@@ -62,7 +62,7 @@ tags: []                                  # 选填: 检索关键词
 ## 5. 上线顺序、回滚与验收清单
 
 - **上线顺序 / 开关 / 回滚边界**：<常规发布填“常规发布，直接回滚代码”；涉及 DDL/脚本/数据变更时写明执行顺序与回滚边界>
-- **可验证的验收清单**（供 `kb-implement` 补测试与 CR/提测逐条勾选）：
+- **可验证的验收清单**（供 `strata-implement` 补测试与 CR/提测逐条勾选）：
   - [ ] 正常主路径：...
   - [ ] 异常 / 并发 / 权限边界：...
   - [ ] 存量数据与非关联场景不回归：...
