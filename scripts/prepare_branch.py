@@ -39,7 +39,7 @@ def repo_root() -> Path:
 
 
 def load_git_config(root: Path) -> Tuple[str, str, Set[str]]:
-    cfg_file = root / "kb-config.yaml"
+    cfg_file = root / "strata.yaml"
     main_branch = DEFAULT_MAIN_BRANCH
     pattern = DEFAULT_BRANCH_PATTERN
     protected = set(DEFAULT_PROTECTED)
@@ -437,7 +437,7 @@ def main() -> None:
     parser.add_argument(
         "--base",
         default=None,
-        help=f"新建分支时的基准引用（默认读取 kb-config.yaml 的 origin/{main_branch} 并自动回退 main/master）",
+        help=f"新建分支时的基准引用（默认读取 strata.yaml 的 origin/{main_branch} 并自动回退 main/master）",
     )
     parser.add_argument(
         "--no-fetch",

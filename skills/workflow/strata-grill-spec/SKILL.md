@@ -1,5 +1,5 @@
 ---
-name: kb-grill-spec
+name: strata-grill-spec
 description: 设计 L2/L3 需求方案并输出可执行的 Spec 蓝图。在动手开发前结合 CodeGraph、知识库与领域 Skill 精准澄清需求边界与库表/接口契约，并同步提议术语表与 ADR 增量更新。仅适用于 L2 常规功能迭代与 L3 复杂跨模块/库表改造；不适用于 L1 局部 Bug 修复、排障定位、纯代码问答与单文件微改动。
 metadata:
   version: "1.4.0"
@@ -65,10 +65,10 @@ metadata:
    - **L2 精简模式（`level: L2`，建议 ≤ 60 行）**：仅保留 **① 目标与边界（含必填 Non-Goals）**、**② 核心改动与异常/库表接口边界**、**③ 可验证验收清单**；省略长篇备选对比与复杂灰度迁移章节。
    - **L3 完整模式（`level: L3`）**：完整填写全部 5 大章节（目标与边界、方案选型与权衡、核心数据不变量、影响面/契约/异常处理、上线顺序/回滚/验收清单）。
 2. **设计定稿知识提取**：若问答确立了新术语、跨需求长期约束或推翻了旧 ADR，附带 **1–3 条最小 Diff 提案**（推翻旧 ADR 须标 `status: superseded` 与 `superseded_by`）；无则静默省略。
-3. 用户确认后将 Spec 更新为 `status: approved`，运行 `python3 scripts/prepare_branch.py --detect` 经用户确认分支名后切好特性分支，将 Spec 直接移入 `knowledge/specs/YYYY-MM-DD-<topic>.md`（连同确认的术语/ADR 最小 Diff 一并落盘）并执行 `python3 scripts/validate_knowledge.py`；随后提示可进入 `kb-implement` 编码实施（多人或前后端协同时，协作者拉取最新知识库后直接用 `/kb-implement` 认领各自负责的模块即可，**后续无需再对 Spec 做二次归档或改状态**）。
+3. 用户确认后将 Spec 更新为 `status: approved`，运行 `python3 scripts/prepare_branch.py --detect` 经用户确认分支名后切好特性分支，将 Spec 直接移入 `knowledge/specs/YYYY-MM-DD-<topic>.md`（连同确认的术语/ADR 最小 Diff 一并落盘）并执行 `python3 scripts/validate_knowledge.py`；随后提示可进入 `strata-implement` 编码实施（多人或前后端协同时，协作者拉取最新知识库后直接用 `/strata-implement` 认领各自负责的模块即可，**后续无需再对 Spec 做二次归档或改状态**）。
 
 ## 关联技能
 
 - `issue-analysis` / `iteration-analysis` / `tech-design` — 按需内化复用的分析与设计维度（统一收敛至单份 Spec）
-- `kb-implement` — Spec 确认后的下游实施技能（支持整份实施或按模块认领）
-- `kb-retro` — 需求收尾静态知识复盘技能
+- `strata-implement` — Spec 确认后的下游实施技能（支持整份实施或按模块认领）
+- `strata-retro` — 需求收尾静态知识复盘技能

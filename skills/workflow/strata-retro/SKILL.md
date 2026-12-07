@@ -1,5 +1,5 @@
 ---
-name: kb-retro
+name: strata-retro
 description: 优化知识库与技能体系的收尾复盘流程。基于需求对话纠偏、代码变更与验证暴露的隐性问题，按 4 类信号提议最小静态知识 Diff，无信号静默结束，达门槛时联动 skill-creator 孵化新领域 Skill。
 metadata:
   version: "1.4.0"
@@ -13,7 +13,7 @@ metadata:
 
 ## 触发条件
 
-- **模式一（单需求收尾）**：由 `kb-implement` 结束前自动衔接，或用户主动发起复盘
+- **模式一（单需求收尾）**：由 `strata-implement` 结束前自动衔接，或用户主动发起复盘
 - **模式二（领域 Skill 孵化）**：某业务域的 ADR 或高频边界问题达到孵化门槛
 - **模式三（定期 / 发版前巡检）**：发版前或双周例行清理过期规则与知识漂移
 
@@ -66,4 +66,4 @@ metadata:
 ## 关联技能
 
 - `skill-creator` — 孵化新领域 Skill 或新增 Rule 时联动的创建与校验技能
-- `kb-grill-spec` / `kb-implement` — 上游设计与实施技能
+- `strata-grill-spec` / `strata-implement` — 上游设计与实施技能

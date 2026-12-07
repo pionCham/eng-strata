@@ -1,8 +1,8 @@
 # 落地与定制指南（User Guide）
 
-本文档面向已接入 **Agent KB Kit** 的项目团队，说明如何去示例、适配自身技术栈、接入业务域、日常维护知识库以及按门槛孵化领域 Skill。
+本文档面向已接入 **EngStrata** 的项目团队，说明如何去示例、适配自身技术栈、接入业务域、日常维护知识库以及按门槛孵化领域 Skill。
 
-> 导航：[项目概览](README.md) · [全仓索引](INDEX.md) · [知识库路由](knowledge/INDEX.md) · [开源贡献指南](CONTRIBUTING.md) · [项目配置](kb-config.yaml)
+> 导航：[项目概览](README.md) · [全仓索引](INDEX.md) · [知识库路由](knowledge/INDEX.md) · [开源贡献指南](CONTRIBUTING.md) · [项目配置](strata.yaml)
 
 ---
 
@@ -10,9 +10,9 @@
 
 仓库内置了可运行的 `order-fulfillment` 演示域，方便克隆后快速体验。接入真实业务项目时有两种方式：
 
-- **方式 A（推荐）**：运行 `python3 agent-kb/scripts/init.py`，按交互提示自动生成 [`kb-config.yaml`](kb-config.yaml)、清理示例域、可选移除 Java 技能、配置 `.git/info/exclude` 并同步 IDE。
+- **方式 A（推荐）**：运行 `python3 eng-strata/scripts/init.py`，按交互提示自动生成 [`strata.yaml`](strata.yaml)、清理示例域、可选移除 Java 技能、配置 `.git/info/exclude` 并同步 IDE。
 - **方式 B（手工定制）**：
-  1. **改配置**：按项目实际调整 [`kb-config.yaml`](kb-config.yaml) 中的项目名、仓库模式（`single-repo | monorepo | multi-repo`）、前后端目录前缀与分支规范。
+  1. **改配置**：按项目实际调整 [`strata.yaml`](strata.yaml) 中的项目名、仓库模式（`single-repo | monorepo | multi-repo`）、前后端目录前缀与分支规范。
   2. **删示例、建真域**：删除示例文件 `knowledge/baseline/order-fulfillment.md`、`knowledge/adr/2026-01-15-order-cancel-idempotency.md`、`knowledge/specs/2026-01-20-order-timeout-auto-cancel.md` 与 `skills/domains/order-fulfillment-lifecycle/`，按下方第 2 节建立你的首个业务域。
   3. **按技术栈调整 Rules / Skills**：
      - 按自身语言栈增删工程技能（如不需要可移除可选示例 [`java-mybatis-crud-generator`](skills/engineering/java-mybatis-crud-generator/)），并调整 [`rules/verification-before-completion.md`](rules/verification-before-completion.md) 中的构建测试命令。
@@ -39,9 +39,9 @@
 
 | 触发时机 | 触发位置 | 动作 |
 | :--- | :--- | :--- |
-| **设计定稿时** | `kb-grill-spec` 输出 Spec 时 | 扫描问答中的新术语、跨需求关键约束与被推翻旧 ADR，附带 1–3 条最小 Diff 随 Spec 一次确认 |
-| **开发收尾时** | `kb-implement` 验证后衔接 `kb-retro` | 扫描代码 Diff、人工纠偏与验证中暴露的隐性问题；未命中静态知识信号静默跳过，命中则输出 1–3 条最小 Diff |
-| **定期 / 发版前巡检** | 发版前或双周运行 `kb-retro` 巡检 | 对比近期 Specs、Baseline 与 ADR，清理过期或冲突规则 |
+| **设计定稿时** | `strata-grill-spec` 输出 Spec 时 | 扫描问答中的新术语、跨需求关键约束与被推翻旧 ADR，附带 1–3 条最小 Diff 随 Spec 一次确认 |
+| **开发收尾时** | `strata-implement` 验证后衔接 `strata-retro` | 扫描代码 Diff、人工纠偏与验证中暴露的隐性问题；未命中静态知识信号静默跳过，命中则输出 1–3 条最小 Diff |
+| **定期 / 发版前巡检** | 发版前或双周运行 `strata-retro` 巡检 | 对比近期 Specs、Baseline 与 ADR，清理过期或冲突规则 |
 
 ### 准入门槛与防腐蚀约定
 
@@ -54,8 +54,8 @@
 
 ## 4. 领域 Skill 漏斗孵化（防 Skill 爆炸）
 
-- **通用流程锁定**：[`skills/workflow/`](skills/workflow/) 仅保留 3 个主干阶段（`kb-grill-spec`、`kb-implement`、`kb-retro`），只迭代优化、不裂变重复技能。
-- **领域 Skill 孵化双门槛**：零散决策先沉淀到 `knowledge/adr/` 与 `knowledge/baseline/`。同一业务域同时满足以下条件时，由 `kb-retro` 发起孵化提案：
+- **通用流程锁定**：[`skills/workflow/`](skills/workflow/) 仅保留 3 个主干阶段（`strata-grill-spec`、`strata-implement`、`strata-retro`），只迭代优化、不裂变重复技能。
+- **领域 Skill 孵化双门槛**：零散决策先沉淀到 `knowledge/adr/` 与 `knowledge/baseline/`。同一业务域同时满足以下条件时，由 `strata-retro` 发起孵化提案：
   1. 累积 **≥ 3 条相关 ADR**，或近期发生 **≥ 3 次跨需求边界/流程问题**；
   2. 存在可复用的标准化操作步骤或审查清单，且仅对该业务域生效、不宜放入全局 `rules/`。
 - **与 Baseline 零重复**：孵化出的领域 Skill 放在 `skills/domains/<domain-purpose>/SKILL.md`，只写操作步骤、扩展清单、审查边界和定向搜索命令；模块现状全貌直接链接至 `knowledge/baseline/<domain>.md`。

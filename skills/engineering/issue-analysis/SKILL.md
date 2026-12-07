@@ -1,6 +1,6 @@
 ---
 name: issue-analysis
-description: 解析需求 Issue（GitHub / GitLab / Jira / PRD）并提取结构化需求边界、用户故事、验收标准与影响面评估。可作为 kb-grill-spec 的前置解析子能力或独立执行需求评估。
+description: 解析需求 Issue（GitHub / GitLab / Jira / PRD）并提取结构化需求边界、用户故事、验收标准与影响面评估。可作为 strata-grill-spec 的前置解析子能力或独立执行需求评估。
 metadata:
   version: "1.3.0"
   skill_type: "procedural"
@@ -12,12 +12,12 @@ metadata:
 
 ## 触发条件
 
-- 来自 Issue / PRD 的 L2/L3 需求进入 `kb-grill-spec` 前置调研阶段，需提取背景、范围与 AC
+- 来自 Issue / PRD 的 L2/L3 需求进入 `strata-grill-spec` 前置调研阶段，需提取背景、范围与 AC
 - 需求评审或排期前，需单独对 Issue 做标准化拆解、影响评估与工时估算
 
 ## 核心原则
 
-1. **闭环内收敛至单份 Spec**：配合 `kb-grill-spec` 使用时，提取出的痛点背景、交付范围、Non-Goals、影响模块与可验证 AC **直接合入单份需求 Spec**（`knowledge/specs/drafts/`），不额外在 `.docs/issue/` 下重复生成独立分析文档。
+1. **闭环内收敛至单份 Spec**：配合 `strata-grill-spec` 使用时，提取出的痛点背景、交付范围、Non-Goals、影响模块与可验证 AC **直接合入单份需求 Spec**（`knowledge/specs/drafts/`），不额外在 `.docs/issue/` 下重复生成独立分析文档。
 2. **先核源码再标待确认**：结合 `knowledge/INDEX.md` 与 CodeGraph（或源码）核实受影响模块，Issue 中缺失或矛盾的信息显式标注 `[待确认]` 供拷问收敛。
 3. **验收标准可验证**：正常、异常与存量兼容边界均须转化为可勾选验证的具体条件。
 
@@ -108,7 +108,7 @@ metadata:
 
 ### 步骤 6：输出结果（优先收敛至统一 Spec）
 
-1. **在 `kb-grill-spec` 研发闭环中（默认）**：将需求背景、范围与 Non-Goals、影响模块及可验证 AC 直接填充至 `knowledge/specs/drafts/YYYY-MM-DD-<topic>.md` 对应章节，不单独落盘第二份需求文档。
+1. **在 `strata-grill-spec` 研发闭环中（默认）**：将需求背景、范围与 Non-Goals、影响模块及可验证 AC 直接填充至 `knowledge/specs/drafts/YYYY-MM-DD-<topic>.md` 对应章节，不单独落盘第二份需求文档。
 2. **独立排期/工时评估场景**：直接在对话中输出结构化评估摘要；仅当用户明确要求留存本地过程记录时，写入本地 `.docs/` 临时目录（不提交 git）。
 
 ## 注意事项

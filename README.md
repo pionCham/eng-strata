@@ -1,4 +1,4 @@
-# Agent KB Kit
+# EngStrata
 
 **AI 工程知识库与分级研发技能底座** —— 沉淀跨模块业务术语、现状基线、架构决策（ADR）与定稿 Spec，通过分级规则注入与三段式工作流，让 AI 编程工具在复杂存量项目中稳定产出。
 
@@ -12,7 +12,7 @@
 ## 核心特性
 
 - **四层职责零重复**：严格切分 `rules/`（全局底线）、`knowledge/`（现状与决策）、`skills/`（可执行 SOP）、`templates/`（文档模板），同一份信息只维护一处。
-- **分级研发闭环**：L1 轻改动直接定位修复并验证；L2 / L3 走 `kb-grill-spec` → `kb-implement` → `kb-retro` 闭环，无长期知识信号时复盘静默跳过，无需叠装其他流程框架。
+- **分级研发闭环**：L1 轻改动直接定位修复并验证；L2 / L3 走 `strata-grill-spec` → `strata-implement` → `strata-retro` 闭环，无长期知识信号时复盘静默跳过，无需叠装其他流程框架。
 - **规则分级注入**：支持 `inline / one-line / off` 三级注入策略，自动编译为紧凑的 `AGENTS.md` / `CLAUDE.md` 受控区块，兼顾强制底线与上下文预算。
 - **零依赖、多工具适配**：纯 Python 标准库实现一键初始化、多 IDE 同步与知识库质检，原生支持 7 款主流 AI 编程工具，支持按项目插拔自定义工程与前端技能。
 
@@ -24,11 +24,11 @@
 
 ### 1. 克隆并运行一键初始化向导
 
-在你的工作区根目录克隆本仓库并运行交互式向导（自动生成 `kb-config.yaml`、可选清理示例域、配置 `.git/info/exclude`、同步 IDE 配置并执行首次质检；追加 `--dry-run` 可预览）：
+在你的工作区根目录克隆本仓库并运行交互式向导（自动生成 `strata.yaml`、可选清理示例域、配置 `.git/info/exclude`、同步 IDE 配置并执行首次质检；追加 `--dry-run` 可预览）：
 
 ```bash
-git clone https://github.com/PionCham/agent-kb-kit.git agent-kb
-python3 agent-kb/scripts/init.py
+git clone https://github.com/PionCham/eng-strata.git eng-strata
+python3 eng-strata/scripts/init.py
 ```
 
 <details>
@@ -38,8 +38,8 @@ python3 agent-kb/scripts/init.py
 # 模式 A：多仓/父仓平级挂载（默认 multi-repo）      # 模式 B：单仓直接内置（single-repo）
 your-workspace/          # IDE 打开此根目录          your-project/            # IDE 打开此根目录
 ├── backend/             # 后端服务模块              ├── src/
-├── frontend/            # 前端模块                  ├── agent-kb/        # 克隆或子目录放在此处
-├── agent-kb/            # 克隆本仓库到此处          ├── AGENTS.md        # 初始化向导自动生成
+├── frontend/            # 前端模块                  ├── eng-strata/      # 克隆或子目录放在此处
+├── eng-strata/          # 克隆本仓库到此处          ├── AGENTS.md        # 初始化向导自动生成
 ├── AGENTS.md            # 初始化向导自动生成        └── .agents/         # 初始化向导自动生成
 └── .agents/             # 初始化向导自动生成
 ```
@@ -52,10 +52,10 @@ your-workspace/          # IDE 打开此根目录          your-project/        
 
 ```bash
 # 同步指定 IDE（支持 antigravity | codex | dsh | claude | cursor | qoder | codebuddy）
-python3 agent-kb/scripts/sync_ide.py --ide antigravity --scope backend
+python3 eng-strata/scripts/sync_ide.py --ide antigravity --scope backend
 
 # 仅切换默认开发范围（不重跑软链；单次对话也可口头临时覆盖）
-python3 agent-kb/scripts/sync_ide.py --scope fullstack
+python3 eng-strata/scripts/sync_ide.py --scope fullstack
 
 # 单仓直接在本仓根目录体验时，显式传入 --target .
 python3 scripts/sync_ide.py --ide antigravity --target . --scope fullstack
@@ -66,9 +66,9 @@ python3 scripts/sync_ide.py --ide antigravity --target . --scope fullstack
 
 以 `--ide antigravity --scope fullstack` 为例，会在工作区根目录生成：
 - `.agents/skills.json` 与 `.agents/skills/<skill>` 相对路径软链（10 个内置 Skill）
-- `AGENTS.md` 中的 `<!-- AGENT_KB_RULES_START -->` 受控区块（13 条规则按 `inline 7 / one-line 5 / off 1` 编译写入）
+- `AGENTS.md` 中的 `<!-- ENG_STRATA_RULES_START -->` 受控区块（13 条规则按 `inline 7 / one-line 5 / off 1` 编译写入）
 
-在 IDE 对话中输入 `/kb` 即可唤出 `kb-grill-spec`、`kb-implement`、`kb-retro`。
+在 IDE 对话中输入 `/strata` 即可唤出 `strata-grill-spec`、`strata-implement`、`strata-retro`。
 
 </details>
 
@@ -77,9 +77,9 @@ python3 scripts/sync_ide.py --ide antigravity --target . --scope fullstack
 | 场景 | 推荐指令 | 预期行为 |
 | :--- | :--- | :--- |
 | **L1 轻改动**（单文件修复 / 文案） | `帮我定位并修复 xxx，完成后运行定向单测` | 跳过重流程，核对源码修改并执行真实验证门禁 |
-| **L2 常规需求**（1–3 模块迭代） | `/kb-grill-spec 梳理需求（L2 精简模式）：<粘贴需求>` | 查 `knowledge/INDEX.md` → 1–2 轮收敛精简 Spec（≤60 行）→ 确认后进入实施与复盘 |
-| **L3 复杂需求**（跨模块 / 改库表） | `/kb-grill-spec 梳理需求：<粘贴需求或 PRD>` | 三层检索 + 跨边界核查 → 聚焦澄清 → 输出完整 Spec 与知识提案 |
-| **编码实施**（L2 / L3） | `/kb-implement 按 knowledge/specs/<文件名>.md 实施` | 校验 Spec 与模块白名单 → 切片实现 → 双维审校 + 真实验证 → 衔接复盘 |
+| **L2 常规需求**（1–3 模块迭代） | `/strata-grill-spec 梳理需求（L2 精简模式）：<粘贴需求>` | 查 `knowledge/INDEX.md` → 1–2 轮收敛精简 Spec（≤60 行）→ 确认后进入实施与复盘 |
+| **L3 复杂需求**（跨模块 / 改库表） | `/strata-grill-spec 梳理需求：<粘贴需求或 PRD>` | 三层检索 + 跨边界核查 → 聚焦澄清 → 输出完整 Spec 与知识提案 |
+| **编码实施**（L2 / L3） | `/strata-implement 按 knowledge/specs/<文件名>.md 实施` | 校验 Spec 与模块白名单 → 切片实现 → 双维审校 + 真实验证 → 衔接复盘 |
 | **接手陌生模块** | `先读 knowledge/INDEX.md，梳理 order-fulfillment 的职责边界和关键约束` | 按三层检索精准加载 Baseline 与生效 ADR，快速建立全局认知 |
 
 > 💡 落地到你自己的项目时，如何去示例、接入新业务域与维护知识库，见 [落地与定制指南 (GUIDE.md)](GUIDE.md)。
@@ -101,8 +101,8 @@ python3 scripts/sync_ide.py --ide antigravity --target . --scope fullstack
 
 ```text
 L1 轻改动（单文件修复/文案） ──▶ 查 CodeGraph（或源码）直接改 ──▶ 真实验证结束
-L2 常规需求（1–3 模块迭代）  ──▶ 三层检索 ──▶ kb-grill-spec（精简 ≤60 行）──▶ kb-implement ──▶ kb-retro
-L3 复杂/跨模块/改库表需求    ──▶ 三层检索 ──▶ kb-grill-spec（完整 Spec） ──▶ 人工确认 ──▶ kb-implement ──▶ kb-retro
+L2 常规需求（1–3 模块迭代）  ──▶ 三层检索 ──▶ strata-grill-spec（精简 ≤60 行）──▶ strata-implement ──▶ strata-retro
+L3 复杂/跨模块/改库表需求    ──▶ 三层检索 ──▶ strata-grill-spec（完整 Spec） ──▶ 人工确认 ──▶ strata-implement ──▶ strata-retro
 ```
 
 **三层渐进检索**（防上下文爆炸）：① 先查 [knowledge/INDEX.md](knowledge/INDEX.md) 锁定 1–3 篇相关文档 → ② 按 YAML Frontmatter（`domain`、`submodules`、`status`、`tags`）过滤生效条目 → ③ 用 CodeGraph（或 `rg` / `grep`）核实实时类名、签名与表结构，不盲信静态文档。
@@ -111,16 +111,16 @@ L3 复杂/跨模块/改库表需求    ──▶ 三层检索 ──▶ kb-grill
 <summary>查看仓库完整目录结构</summary>
 
 ```text
-agent-kb-kit/
+eng-strata/
 ├── README.md                  # 项目概览与快速开始
 ├── GUIDE.md                   # 落地定制、业务域接入、日常维护与领域 Skill 孵化
 ├── INDEX.md                   # 全仓 Rules / Skills / Templates / Scripts 资源索引
 ├── CONTRIBUTING.md            # 开源贡献规范与提交前自动校验
-├── kb-config.yaml             # 项目级配置（项目名 / 仓库模式 / 路径前缀 / 分支规范）
+├── strata.yaml                # 项目级配置（项目名 / 仓库模式 / 路径前缀 / 分支规范）
 ├── scripts/                   # 零依赖工程脚本（init / sync_ide / prepare_branch / validate_knowledge）
 ├── rules/                     # 13 条全局原子规则（支持 inline / one-line / off 分级注入）
 ├── skills/
-│   ├── workflow/              # 研发闭环（kb-grill-spec / kb-implement / kb-retro）
+│   ├── workflow/              # 研发闭环（strata-grill-spec / strata-implement / strata-retro）
 │   ├── engineering/           # 通用工程能力（skill-creator / issue & iteration & tech-design / git / java-mybatis-crud）
 │   ├── frontend/              # 前端规范插槽（按项目自行插拔 Vue / React / TS 等技能）
 │   └── domains/               # 可插拔业务域操作手册（内置示例：order-fulfillment-lifecycle）

@@ -12,13 +12,13 @@ metadata:
 
 ## 触发条件
 
-- 在 `kb-grill-spec` 设计阶段需要细化复杂库表变更、跨服务 API 契约或异步/多组件时序图
+- 在 `strata-grill-spec` 设计阶段需要细化复杂库表变更、跨服务 API 契约或异步/多组件时序图
 - 新功能从零设计技术架构，或在使用 `java-mybatis-crud-generator` 前对齐表结构与接口方案
 - 用户单独要求输出某专题的技术设计方案
 
 ## 核心原则
 
-1. **统一收敛至单份 Spec**：在标准 L2/L3 研发闭环（`kb-grill-spec`）中调用本技能时，架构、DDL 要点、接口契约与时序图**直接内聚写入单份需求 Spec**（`knowledge/specs/drafts/YYYY-MM-DD-<topic>.md`），**不再默认拆出 `.docs/issue/{id}/designs/` 多套独立文档**。
+1. **统一收敛至单份 Spec**：在标准 L2/L3 研发闭环（`strata-grill-spec`）中调用本技能时，架构、DDL 要点、接口契约与时序图**直接内聚写入单份需求 Spec**（`knowledge/specs/drafts/YYYY-MM-DD-<topic>.md`），**不再默认拆出 `.docs/issue/{id}/designs/` 多套独立文档**。
 2. **先对齐表结构与契约再编码**：遵循 `design-before-implement`，新增表或变更字段必须逐项对齐新建必要性、字段用途、类型长度、默认值、索引与回滚策略；接口设计坚持后端承载业务逻辑、避免 N+1 查询。
 3. **适度设计与栈一致**：默认遵循 Java 17 + Spring Boot 3 分层规范（其他技术栈可按项目约定适配），不为“以后可能用到”预留无主字段。
 
@@ -101,7 +101,7 @@ metadata:
 
 | 场景 | 产出物与落点 |
 |------|--------------|
-| **配合 `kb-grill-spec`（默认）** | 统一收敛进单份 `knowledge/specs/drafts/YYYY-MM-DD-<topic>.md` |
+| **配合 `strata-grill-spec`（默认）** | 统一收敛进单份 `knowledge/specs/drafts/YYYY-MM-DD-<topic>.md` |
 | **超长接口/库表草稿附件（可选）** | `.docs/<分支>/api.yaml` 等本地临时草稿（已被 `.gitignore` 忽略） |
 
 ## 注意事项

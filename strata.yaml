@@ -1,8 +1,8 @@
-# Agent KB Kit — 项目级声明配置
+# EngStrata — 项目级声明配置
 # 克隆或 Fork 本底座后，仅需按自身项目修改本文件，无需改动 scripts/ 内核代码。
 
 project:
-  name: "Agent KB Starter"              # 项目或团队名称（用于规则块说明与提示）
+  name: "EngStrata Starter"             # 项目或团队名称（用于规则块说明与提示）
   repo_mode: "multi-repo"               # single-repo（单仓）| monorepo（单仓多模块）| multi-repo（父仓 + 多子模块）
   primary_stack: "java"                 # 主技术栈标识（当前默认提供 Java/MyBatis 工程技能，其他栈可按需扩展）
 
@@ -24,5 +24,5 @@ git:
     - "develop"
 
 rules:
-  block_marker_prefix: "AGENT_KB"       # 写入 AGENTS.md / CLAUDE.md 的受控区块标记前缀
+  block_marker_prefix: "ENG_STRATA"     # 写入 AGENTS.md / CLAUDE.md 的受控区块标记前缀
   inline_max_bytes: 2000                # inline 规则自动摘要阈值（字节），超过则输出核心摘要 + 原文路径

@@ -16,7 +16,7 @@ tags:                                     # 必填: 至少 2 个精准检索标�
 【模板使用说明 - 生成正式文档后可删去本注释块】
 - 用途与作用：记录特定业务域/技术专题的“为什么这样定 + 什么绝对不能动”（判例档案），防止后续人与 AI 误破历史约束。
 - 与 Rules 的边界：全仓无条件通用底线放 `rules/`；带业务背景与方案权衡的专题决策放 `knowledge/adr/`。
-- 何时 & 如何生成：确立跨需求关键约束或推翻既有决策时，由 `kb-grill-spec`（设计定稿时）或 `kb-retro`（开发收尾时）按 `knowledge/adr/YYYY-MM-DD-<kebab-topic>.md` 生成，并同步登记进 `knowledge/INDEX.md`。
+- 何时 & 如何生成：确立跨需求关键约束或推翻既有决策时，由 `strata-grill-spec`（设计定稿时）或 `strata-retro`（开发收尾时）按 `knowledge/adr/YYYY-MM-DD-<kebab-topic>.md` 生成，并同步登记进 `knowledge/INDEX.md`。
 - 禁止写什么：禁止只写结论不写“为什么放弃备选方案”；禁止把一次性需求明细塞进 ADR；推翻旧决议时严禁漏标旧文件 `status: superseded`。
 -->
 

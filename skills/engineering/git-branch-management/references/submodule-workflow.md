@@ -28,7 +28,7 @@ git -C backend/order-service branch -a
 | `backend/common-api` | 公共 DTO / 枚举 | 基于远端主干切 `feat/order-timeout-cancel` |
 | `backend/order-service` | 核心业务实现 | 基于远端主干切 `feat/order-timeout-cancel` |
 | `frontend` | 页面交互与路由 | 基于远端主干切 `feat/order-timeout-cancel` |
-| `agent-kb` | Spec / ADR / Baseline（按需） | 落盘前由 `prepare_branch.py` 切 `feat/order-timeout-cancel` |
+| `eng-strata` | Spec / ADR / Baseline（按需） | 落盘前由 `prepare_branch.py` 切 `feat/order-timeout-cancel` |
 ```
 
 ## 多子模块标准操作对照

@@ -1,8 +1,8 @@
 # 全仓资源索引（INDEX）
 
-Agent KB Kit 全量 Rules、Skills、Templates、Scripts 与 Knowledge 入口速查表。
+EngStrata 全量 Rules、Skills、Templates、Scripts 与 Knowledge 入口速查表。
 
-> 导航：[项目概览](README.md) · [落地指南](GUIDE.md) · [知识库路由](knowledge/INDEX.md) · [开源贡献指南](CONTRIBUTING.md) · [项目配置](kb-config.yaml)
+> 导航：[项目概览](README.md) · [落地指南](GUIDE.md) · [知识库路由](knowledge/INDEX.md) · [开源贡献指南](CONTRIBUTING.md) · [项目配置](strata.yaml)
 
 ---
 
@@ -34,9 +34,9 @@ Agent KB Kit 全量 Rules、Skills、Templates、Scripts 与 Knowledge 入口速
 
 | 名称 | 目录 | 场景标签 | 说明 |
 | :--- | :--- | :--- | :--- |
-| kb-grill-spec | [kb-grill-spec](skills/workflow/kb-grill-spec/SKILL.md) | 需求澄清, Spec, ADR | 阶段一：查 `knowledge/INDEX.md` 与源码 → 聚焦澄清 → 输出按级裁剪 Spec 与知识提案 |
-| kb-implement | [kb-implement](skills/workflow/kb-implement/SKILL.md) | 编码实施, Review, 验证 | 阶段二：校验 Spec 与写入白名单 → 切片实施 → 多视角分级审校（P1–P3）与真实验证 → 衔接复盘 |
-| kb-retro | [kb-retro](skills/workflow/kb-retro/SKILL.md) | 复盘, 知识维护, 孵化 | 阶段三：4 信号静态知识对账（无信号静默结束）→ 最小 Diff 维护 → 达门槛孵化领域 Skill |
+| strata-grill-spec | [strata-grill-spec](skills/workflow/strata-grill-spec/SKILL.md) | 需求澄清, Spec, ADR | 阶段一：查 `knowledge/INDEX.md` 与源码 → 聚焦澄清 → 输出按级裁剪 Spec 与知识提案 |
+| strata-implement | [strata-implement](skills/workflow/strata-implement/SKILL.md) | 编码实施, Review, 验证 | 阶段二：校验 Spec 与写入白名单 → 切片实施 → 多视角分级审校（P1–P3）与真实验证 → 衔接复盘 |
+| strata-retro | [strata-retro](skills/workflow/strata-retro/SKILL.md) | 复盘, 知识维护, 孵化 | 阶段三：4 信号静态知识对账（无信号静默结束）→ 最小 Diff 维护 → 达门槛孵化领域 Skill |
 
 ### 2. 通用工程与技术栈技能（`skills/engineering/`）
 
@@ -67,7 +67,7 @@ Agent KB Kit 全量 Rules、Skills、Templates、Scripts 与 Knowledge 入口速
 
 | 名称 | 文件 | 用途 |
 | :--- | :--- | :--- |
-| 项目级配置 | [kb-config.yaml](kb-config.yaml) | 声明项目名、仓库模式、前后端路径前缀、分支规范与规则注入阈值 |
+| 项目级配置 | [strata.yaml](strata.yaml) | 声明项目名、仓库模式、前后端路径前缀、分支规范与规则注入阈值 |
 | Spec 蓝图模板 | [templates/spec.md](templates/spec.md) | L2 精简 / L3 完整需求施工蓝图模具（含 Frontmatter 与质量自检） |
 | ADR 决策模板 | [templates/adr.md](templates/adr.md) | 业务/架构判例档案模具（含备选权衡、关键约束与 `superseded` 规范） |
 | 模块基线模板 | [templates/baseline.md](templates/baseline.md) | 业务域唯一静态事实源模具（含 Frontmatter 与 200 行瘦身约束） |
