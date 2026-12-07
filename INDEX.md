@@ -35,7 +35,7 @@ Agent KB Kit 全量 Rules、Skills、Templates、Scripts 与 Knowledge 入口速
 | 名称 | 目录 | 场景标签 | 说明 |
 | :--- | :--- | :--- | :--- |
 | kb-grill-spec | [kb-grill-spec](skills/workflow/kb-grill-spec/SKILL.md) | 需求澄清, Spec, ADR | 阶段一：查 `knowledge/INDEX.md` 与源码 → 聚焦澄清 → 输出按级裁剪 Spec 与知识提案 |
-| kb-implement | [kb-implement](skills/workflow/kb-implement/SKILL.md) | 编码实施, Review, 验证 | 阶段二：校验 Spec 与写入白名单 → 切片实施 → 双维审校与真实验证 → 衔接复盘 |
+| kb-implement | [kb-implement](skills/workflow/kb-implement/SKILL.md) | 编码实施, Review, 验证 | 阶段二：校验 Spec 与写入白名单 → 切片实施 → 多视角分级审校（P1–P3）与真实验证 → 衔接复盘 |
 | kb-retro | [kb-retro](skills/workflow/kb-retro/SKILL.md) | 复盘, 知识维护, 孵化 | 阶段三：4 信号静态知识对账（无信号静默结束）→ 最小 Diff 维护 → 达门槛孵化领域 Skill |
 
 ### 2. 通用工程与技术栈技能（`skills/engineering/`）
