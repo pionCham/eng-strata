@@ -72,4 +72,20 @@
 └── 标准化操作流程 / 脚手架 / 代码审查手册？       ──▶ skills/{category}/{skill-name}/SKILL.md
 ```
 
+---
+
+## 6. 团队私有化定制、共享与上游同步
+
+真实团队落地推荐采用 **“开源上游底座 + 团队私有共享仓”** 两层结构，兼顾业务定制与上游持续升级：
+
+1. **建团队私有仓并保持通用层稳定**：
+   - 将本仓库 Fork 或导入为团队内部私有仓库（如公司 GitLab 内的 `eng-strata` / `skills-manager`），运行 `scripts/init.py` 清理演示域并配置 `strata.yaml`；
+   - **强烈建议保留通用层路径与核心工作流原名不动**（`scripts/`、`rules/`、`skills/workflow/strata-*`），将团队特有内容集中在 `knowledge/`、`skills/domains/`、`skills/frontend/` 与 `strata.yaml`，后续同步上游几乎零冲突。
+2. **团队内共享与日常更新**：
+   - 团队成员均面向私有仓协作：结合自身业务新增的领域 Skill、前端规范、ADR/Baseline 统一通过 PR/MR 合入私有仓共享；
+   - 成员日常只需执行 **`python3 <仓库目录>/scripts/sync_ide.py --update`** 一键拉取最新提交：脚本会展示本次变更的 `rules/`、`skills/`、`knowledge/` 摘要，仅当涉及 `rules/` 变动或 Skill 目录增删/重命名/废弃时自动重跑已接入 IDE 的同步（保留上次 `--scope`），已有 Skill 正文与知识库更新则通过软链直接实时生效；
+   - 如团队希望第一时间感知更新，可在私有仓合入主干/开发分支的 CI 中挂一条群通知 Webhook，播报变更清单并提示运行 `--update`。
+3. **定期同步开源上游改进**：
+   - 团队维护者在私有仓保留只读上游 `git remote add upstream <eng-strata-url>`，当开源仓优化了通用工作流、审校规范或适配脚本时，按需 `git fetch upstream` 并 `cherry-pick` / `merge` 通用层更新，推送到私有仓即可平滑分发给全员。
+
 > 编写或修改自定义 Rule / Skill 后的格式规范与校验命令，见 [CONTRIBUTING.md](CONTRIBUTING.md)。

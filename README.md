@@ -46,9 +46,9 @@ your-workspace/          # IDE 打开此根目录          your-project/        
 
 </details>
 
-### 2. 切换 AI 工具或开发范围（按需）
+### 2. 切换 AI 工具、开发范围或日常更新（按需）
 
-日常可随时切换目标 IDE 或本机默认开发范围（`backend | frontend | fullstack`），无需修改仓库内容：
+日常可随时切换目标 IDE、本机默认开发范围（`backend | frontend | fullstack`），或一键拉取团队最新知识与技能更新：
 
 ```bash
 # 同步指定 IDE（支持 antigravity | codex | dsh | claude | cursor | qoder | codebuddy）
@@ -57,9 +57,16 @@ python3 eng-strata/scripts/sync_ide.py --ide antigravity --scope backend
 # 仅切换默认开发范围（不重跑软链；单次对话也可口头临时覆盖）
 python3 eng-strata/scripts/sync_ide.py --scope fullstack
 
+# 日常一键更新：自动 git pull --ff-only + 展示本次变更摘要 + 按需自动刷新本地配置
+python3 eng-strata/scripts/sync_ide.py --update
+
 # 单仓直接在本仓根目录体验时，显式传入 --target .
 python3 scripts/sync_ide.py --ide antigravity --target . --scope fullstack
 ```
+
+- **日常更新与重跑时机**：
+  - 推荐直接运行 `python3 eng-strata/scripts/sync_ide.py --update`（加 `--dry-run` 可先预览远端差异而不拉取），脚本会自动判断本次拉取是否需要重建配置，并自动沿用本机已接入的 IDE 与 `--scope`；
+  - 若自行执行 `git pull`：**仅更新 `knowledge/` 文档或修改已有 Skill 正文（`SKILL.md` / `references/`）时，通过软链实时生效，无需重跑同步**；仅当**新增/删除/重命名/废弃 Skill** 或 **增删改 `rules/*.md`** 后，需重跑一次 `sync_ide.py` 刷新软链或重新编译 `AGENTS.md` / `CLAUDE.md`。
 
 <details>
 <summary>同步完成后会生成什么？（30 秒验收）</summary>
